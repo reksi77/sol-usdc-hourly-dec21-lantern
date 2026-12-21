@@ -13,7 +13,10 @@
 //
 // Exits are checked every bar: a trailing stop from the peak close since
 // entry, a take-profit on dip trades (mean reversion done), and a time stop
-// so no position is held on hope. Tiny scheduled probe round trips in SOL
+// so no position is held on hope. Dip trades get a wider trailing stop and a
+// full day to revert: hourly crypto noise shakes out a tight stop long before
+// the mean reversion the entry was bought for, and spreading the dip budget
+// over three names instead of two diversifies which name actually bounces. Tiny scheduled probe round trips in SOL
 // keep the trade count above the guardrail minimum even if neither signal
 // ever fires. Deterministic: no clock, no randomness, no environment.
 
@@ -21,11 +24,11 @@ import { runBars, type OrderInput } from './vendor/makefun-bars.ts';
 
 const P = {
   decisionEvery: 6, firstDecision: 17,
-  dipZ: -1.15, dipRet12: -0.02, dipNames: 2,
-  dipBase: 0.12, dipDeep: 0.18, dipDeepZ: -2.0, dipCap: 0.36,
+  dipZ: -1.15, dipRet12: -0.02, dipNames: 3,
+  dipBase: 0.12, dipDeep: 0.18, dipDeepZ: -2.0, dipCap: 0.42,
   thrustMedian6: 0.015, thrustBreadth: 6, thrustNames: 3, thrustEach: 0.10,
-  trailDip: 0.035, trailThrust: 0.04, dipTakeProfit: 0.04,
-  timeStopDip: 18, timeStopThrust: 48,
+  trailDip: 0.05, trailThrust: 0.04, dipTakeProfit: 0.04,
+  timeStopDip: 24, timeStopThrust: 48,
   probeUsd: 2, probeEvery: 10, probeFirstBuy: 1,
   maxSlippageBps: 2000,
 };
